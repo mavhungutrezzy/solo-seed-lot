@@ -1,0 +1,31 @@
+{% extends "_base.html" %}
+
+{% block title %}Seed Calendar{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+  <h1 class="h3 mb-0">Seed Calendar</h1>
+  <a href="{% url 'seedlots:seedlot_list' %}" class="btn btn-outline-secondary">Back to list</a>
+</div>
+
+<div class="row g-3">
+  {% for group in calendar_groups %}
+  <div class="col-md-6 col-xl-4">
+    <div class="card h-100">
+      <div class="card-header fw-semibold">{{ group.label }}</div>
+      <div class="card-body">
+        {% if group.seedlots %}
+          <ul class="list-unstyled mb-0">
+            {% for seedlot in group.seedlots %}
+              <li class="mb-2"><a href="{{ seedlot.get_absolute_url }}">{{ seedlot.name }}</a> <small class="text-muted">({{ seedlot.sowing_months|default:group.label }})</small></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">No seed lots planned.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
