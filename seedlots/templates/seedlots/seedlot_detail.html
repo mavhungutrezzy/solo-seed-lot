@@ -1,0 +1,47 @@
+{% extends "_base.html" %}
+
+{% block title %}{{ seedlot.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+  <h1 class="h3 mb-0">{{ seedlot.name }}</h1>
+  <div>
+    <a href="{% url 'seedlots:seedlot_update' seedlot.pk %}" class="btn btn-outline-primary">Edit</a>
+    <a href="{% url 'seedlots:seedlot_delete' seedlot.pk %}" class="btn btn-outline-danger">Delete</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Seed type</dt><dd class="col-sm-8">{{ seedlot.get_seed_type_display }}</dd>
+          <dt class="col-sm-4">Quantity</dt><dd class="col-sm-8">{{ seedlot.quantity }}</dd>
+          <dt class="col-sm-4">Collection date</dt><dd class="col-sm-8">{{ seedlot.collection_date }}</dd>
+          <dt class="col-sm-4">Source</dt><dd class="col-sm-8">{{ seedlot.get_source_display }}</dd>
+          <dt class="col-sm-4">Storage</dt><dd class="col-sm-8">{{ seedlot.storage_location }}</dd>
+          <dt class="col-sm-4">Treatment</dt><dd class="col-sm-8">{{ seedlot.treatment|default:"-" }}</dd>
+          <dt class="col-sm-4">Sowing months</dt><dd class="col-sm-8">{{ seedlot.sowing_months|default:"-" }}</dd>
+          <dt class="col-sm-4">Season</dt><dd class="col-sm-8">{{ seedlot.get_season_display }}</dd>
+          <dt class="col-sm-4">Germination notes</dt><dd class="col-sm-8">{{ seedlot.germination_notes|linebreaksbr|default:"-" }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body text-center">
+        <h2 class="h6">QR Code</h2>
+        {% if seedlot.qr_code %}
+          <img src="{{ seedlot.qr_code.url }}" alt="QR code for {{ seedlot.name }}" class="img-fluid border rounded p-2">
+        {% else %}
+          <p class="text-muted">QR code not available yet.</p>
+        {% endif %}
+        <a href="{% url 'seedlots:seedlot_printable' seedlot.pk %}" class="btn btn-sm btn-outline-secondary mt-3" target="_blank">Printable version</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

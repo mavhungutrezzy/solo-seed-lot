@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ seedlot.name }} - Printable Seed Lot</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    h1 { margin-bottom: 0.2rem; }
+    dt { font-weight: bold; margin-top: 0.6rem; }
+    dd { margin-left: 0; }
+  </style>
+</head>
+<body>
+  <h1>{{ seedlot.name }}</h1>
+  <p>Printable Seed Lot Record</p>
+  <dl>
+    <dt>Seed Type</dt><dd>{{ seedlot.get_seed_type_display }}</dd>
+    <dt>Quantity</dt><dd>{{ seedlot.quantity }}</dd>
+    <dt>Collection Date</dt><dd>{{ seedlot.collection_date }}</dd>
+    <dt>Source</dt><dd>{{ seedlot.get_source_display }}</dd>
+    <dt>Storage</dt><dd>{{ seedlot.storage_location }}</dd>
+    <dt>Treatment</dt><dd>{{ seedlot.treatment|default:"-" }}</dd>
+    <dt>Germination Notes</dt><dd>{{ seedlot.germination_notes|default:"-" }}</dd>
+    <dt>Sowing Months</dt><dd>{{ seedlot.sowing_months|default:"-" }}</dd>
+    <dt>Season</dt><dd>{{ seedlot.get_season_display }}</dd>
+  </dl>
+</body>
+</html>

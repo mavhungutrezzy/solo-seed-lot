@@ -1,0 +1,75 @@
+{% extends "_base.html" %}
+
+{% block title %}Seed Lots{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+  <h1 class="h3 mb-0">Seed Lots</h1>
+  <a href="{% url 'seedlots:seedlot_create' %}" class="btn btn-primary">Add Seed Lot</a>
+</div>
+
+<form method="get" class="card card-body mb-4">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label for="q" class="form-label">Search</label>
+      <input type="text" id="q" name="q" value="{{ filters.q }}" class="form-control" placeholder="Name, treatment, notes">
+    </div>
+    <div class="col-md-2">
+      <label for="seed_type" class="form-label">Type</label>
+      <select id="seed_type" name="seed_type" class="form-select">
+        <option value="">All</option>
+        {% for value, label in seed_types %}
+          <option value="{{ value }}" {% if filters.seed_type == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label for="season" class="form-label">Season</label>
+      <select id="season" name="season" class="form-select">
+        <option value="">All</option>
+        {% for value, label in seasons %}
+          <option value="{{ value }}" {% if filters.season == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label for="storage" class="form-label">Storage</label>
+      <input type="text" id="storage" name="storage" value="{{ filters.storage }}" class="form-control" placeholder="Fridge, shelf, box">
+    </div>
+    <div class="col-md-1 d-grid align-items-end">
+      <button type="submit" class="btn btn-outline-secondary mt-4">Filter</button>
+    </div>
+  </div>
+</form>
+
+<div class="mb-3">
+  <a href="{% url 'seedlots:seed_calendar' %}" class="btn btn-outline-success">View Seed Calendar</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Season</th>
+        <th>Quantity</th>
+        <th>Storage</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for seedlot in seedlots %}
+      <tr>
+        <td><a href="{{ seedlot.get_absolute_url }}">{{ seedlot.name }}</a></td>
+        <td>{{ seedlot.get_seed_type_display }}</td>
+        <td>{{ seedlot.get_season_display }}</td>
+        <td>{{ seedlot.quantity }}</td>
+        <td>{{ seedlot.storage_location }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-muted">No seed lots found yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

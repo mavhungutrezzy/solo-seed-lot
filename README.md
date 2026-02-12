@@ -121,3 +121,45 @@ Give a ⭐️  if this project helped you!
 ## License
 
 [The MIT License](LICENSE)
+
+## 🌱 Seed Keeper module
+
+This repository now includes a minimal `seedlots` app for personal seed tracking.
+
+### What is included
+- `SeedLot` model with all requested fields plus auto-generated QR-style code asset.
+- Full CRUD views and templates.
+- Search/filter by name, type, season, and storage location.
+- Season-based calendar view.
+- Printable seed lot page (`/seedlots/<id>/print/`).
+
+### URL wiring
+`django_project/urls.py` includes:
+
+```python
+path("seedlots/", include("seedlots.urls")),
+```
+
+### Form wiring
+- `seedlots/forms.py` contains `SeedLotForm`.
+- The form is used by create and update views.
+
+### Media setup (QR code files)
+`django_project/settings.py` includes:
+
+```python
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+```
+
+And in debug mode `django_project/urls.py` serves media files:
+
+```python
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
+
+### Maintainability tips
+- Keep business rules in the model (`SeedLot.save`) and keep views thin.
+- Scope all seed lot queries to the authenticated owner.
+- Use class-based generic views to reduce boilerplate and keep behavior consistent.
+- If you want true scannable QR images, add `qrcode` and `Pillow` and swap the `_build_qr_svg` method with real QR rendering.
